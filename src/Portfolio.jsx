@@ -549,8 +549,7 @@ function ProjectHorizontalJourney({
         getComputedStyle(document.documentElement).getPropertyValue('--header-h')
       ) || 76;
       const stageHeight = Math.max(480, window.innerHeight - headerHeight);
-      const staticFallback =
-        projects.length === 1 || window.innerHeight < headerHeight + 520;
+      const staticFallback = projects.length === 1;
       const isMobile = viewportWidth <= 600;
       const cardWidth = isMobile
         ? Math.min(360, viewportWidth * 0.86)
