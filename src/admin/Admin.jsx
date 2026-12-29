@@ -322,12 +322,698 @@ const ADMIN_CSS = `
 }
 `;
 
+const ADMIN_DASHBOARD_CSS = `
+.adm-dashboard {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.adm-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  display: flex;
+  min-height: min(660px, calc(100vh - var(--header-h) - 3rem));
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(244, 241, 234, 0.045), rgba(244, 241, 234, 0.015));
+}
+
+.adm-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.3rem;
+}
+
+.adm-sidebar-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(210, 255, 0, 0.4);
+  border-radius: 11px;
+  background: rgba(210, 255, 0, 0.08);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.adm-sidebar-brand-copy,
+.adm-sidebar-card {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.adm-sidebar-brand-copy strong,
+.adm-sidebar-card strong {
+  color: var(--ink-ivory);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.adm-sidebar-kicker,
+.adm-nav-label {
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.adm-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.adm-nav-label {
+  padding: 0 0.7rem 0.45rem;
+}
+
+.adm-nav-link,
+.adm-sidebar-site {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.72rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted-dark);
+  font-size: 0.77rem;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.adm-nav-link:hover,
+.adm-sidebar-site:hover {
+  border-color: var(--line-dark);
+  background: rgba(244, 241, 234, 0.035);
+  color: var(--ink-ivory);
+}
+
+.adm-nav-link.is-active {
+  border-color: rgba(210, 255, 0, 0.2);
+  background: rgba(210, 255, 0, 0.07);
+  color: var(--accent);
+}
+
+.adm-nav-index {
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.adm-nav-count {
+  margin-left: auto;
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.adm-sidebar-card {
+  gap: 0.55rem;
+  margin-top: auto;
+  padding: 0.9rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  background: rgba(9, 9, 10, 0.45);
+}
+
+.adm-sidebar-card p {
+  margin: 0;
+  color: var(--muted-dark);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.adm-sidebar-site {
+  justify-content: space-between;
+  padding-inline: 0.35rem;
+  font-size: 0.7rem;
+}
+
+.adm-dashboard-content {
+  min-width: 0;
+}
+
+.adm-overview,
+.adm-project-section {
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+.adm-page-heading,
+.adm-panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.adm-page-heading .section-title {
+  margin-top: 0.5rem;
+}
+
+.adm-page-heading .section-subtitle {
+  max-width: 36rem;
+}
+
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.adm-stat {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(244, 241, 234, 0.045), rgba(244, 241, 234, 0.015));
+}
+
+.adm-stat dt {
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.adm-stat dd {
+  margin: 0.6rem 0 0;
+  color: var(--ink-ivory);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.adm-stat:nth-child(2) dd {
+  color: var(--accent);
+}
+
+.adm-stat:nth-child(2) {
+  border-color: rgba(210, 255, 0, 0.2);
+  background: linear-gradient(145deg, rgba(210, 255, 0, 0.07), rgba(244, 241, 234, 0.015));
+}
+
+.adm-project-section {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.adm-panel-heading {
+  align-items: flex-start;
+}
+
+.adm-panel-heading .adm-mono {
+  color: var(--accent);
+}
+
+.adm-panel-heading h2 {
+  margin: 0.55rem 0 0;
+  color: var(--ink-ivory);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.adm-panel-heading p {
+  margin: 0.45rem 0 0;
+  color: var(--muted-dark);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.adm-project-count {
+  flex: 0 0 auto;
+  margin-top: 1.65rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.adm-toolbar {
+  gap: 0.8rem;
+  margin: 1.4rem 0 1rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: rgba(244, 241, 234, 0.025);
+}
+
+.adm-search {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 9px;
+  background: rgba(9, 9, 10, 0.55);
+}
+
+.adm-search:focus-within {
+  border-color: rgba(210, 255, 0, 0.5);
+}
+
+.adm-search input {
+  min-width: 0;
+  color: var(--ink-ivory);
+  font-size: 0.76rem;
+}
+
+.adm-filters {
+  gap: 0.4rem;
+}
+
+.adm-filters .filter-pill {
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 0.64rem;
+}
+
+.adm-notice {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+
+.adm-notice.is-success {
+  border-color: rgba(210, 255, 0, 0.25);
+  background: rgba(210, 255, 0, 0.055);
+  color: var(--accent);
+}
+
+.adm-alert {
+  border-radius: 10px;
+  background: rgba(255, 107, 107, 0.06);
+}
+
+.adm-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.adm-row {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: 15px;
+  background: linear-gradient(150deg, rgba(244, 241, 234, 0.045), rgba(244, 241, 234, 0.012));
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.adm-row:hover {
+  border-color: rgba(210, 255, 0, 0.35);
+  box-shadow: 0 18px 45px -35px rgba(210, 255, 0, 0.4);
+}
+
+.adm-row-visual {
+  height: 154px;
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.adm .project-visual {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(210, 255, 0, 0.08), transparent 48%),
+    var(--bg-dark-elevated);
+  color: var(--ink-ivory);
+}
+
+.adm .project-visual.motif-1 {
+  background:
+    radial-gradient(circle at 25% 70%, rgba(210, 255, 0, 0.08), transparent 42%),
+    var(--bg-dark-elevated);
+}
+
+.adm .project-visual.motif-2 {
+  background:
+    radial-gradient(circle at 78% 30%, rgba(210, 255, 0, 0.08), transparent 42%),
+    var(--bg-dark-elevated);
+}
+
+.adm .visual-grid-lines {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.adm .visual-hud-top,
+.adm .visual-hud-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.adm .visual-index,
+.adm .visual-label {
+  color: var(--accent);
+}
+
+.adm .visual-cat {
+  overflow: hidden;
+  color: var(--muted-dark);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adm .visual-monogram {
+  color: rgba(244, 241, 234, 0.76);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.adm .visual-label {
+  align-self: flex-end;
+}
+
+.adm .visual-geometry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.adm .geo-ring {
+  position: absolute;
+  width: 8rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(210, 255, 0, 0.36);
+  border-radius: 50%;
+}
+
+.adm .geo-ring-lg { width: 9rem; }
+.adm .geo-ring-sm { width: 5.5rem; border-color: var(--line-dark-strong); }
+.adm .geo-cross { color: var(--accent); font-family: var(--font-mono); font-size: 1.5rem; }
+.adm .geo-bar,
+.adm .geo-slab { position: absolute; bottom: 23%; width: 7%; background: rgba(210, 255, 0, 0.55); }
+.adm .geo-bar-1 { left: 31%; height: 18%; }
+.adm .geo-bar-2 { left: 41%; height: 34%; }
+.adm .geo-bar-3 { left: 51%; height: 25%; }
+.adm .geo-bar-4 { left: 61%; height: 46%; }
+.adm .geo-slab { bottom: auto; width: 5.5rem; height: 3.5rem; border: 1px solid rgba(210, 255, 0, 0.45); background: rgba(210, 255, 0, 0.08); transform: rotate(-24deg); }
+.adm .geo-slab-1 { margin: -0.8rem 0 0 -1.3rem; }
+.adm .geo-slab-2 { margin: 0.8rem 0 0 1.3rem; opacity: 0.6; }
+.adm .geo-dot-accent { position: absolute; top: 34%; right: 32%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px rgba(210, 255, 0, 0.65); }
+
+.adm-row-body {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+}
+
+.adm-row-meta {
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.adm-row .project-card-title {
+  margin: 0;
+  color: var(--ink-ivory);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.project-card-desc.adm-row-desc {
+  min-height: 2.7em;
+  margin: 0.45rem 0 0.8rem;
+  -webkit-line-clamp: 2;
+}
+
+.tag-list.adm-row-tags {
+  max-height: 1.65rem;
+}
+
+.adm .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.adm .tag-item {
+  padding: 0.2rem 0.38rem;
+  border: 1px solid var(--line-dark);
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.adm-row-foot {
+  gap: 0.65rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-dark);
+  color: var(--muted-dark);
+}
+
+.adm-row-actions {
+  margin-top: auto;
+  padding: 0.8rem 1.1rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.adm-row-actions .btn {
+  min-height: 38px;
+  border-radius: 8px;
+}
+
+.adm .project-card-glint {
+  position: absolute;
+  z-index: 1;
+  inset: -60% auto -60% -65%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(244, 241, 234, 0.1), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.adm .card-gh-link {
+  color: var(--muted-dark);
+}
+
+.adm .card-gh-link:hover {
+  color: var(--accent);
+}
+
+.adm .projects-status-box {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px dashed var(--line-dark-strong);
+  border-radius: 14px;
+  background: rgba(244, 241, 234, 0.02);
+  color: var(--muted-dark);
+  text-align: center;
+}
+
+.adm-editor-grid .adm-section {
+  display: block;
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: rgba(17, 17, 19, 0.72);
+}
+
+.adm-editor-grid .adm-section legend {
+  float: none;
+  width: auto;
+  padding: 0 0.25rem;
+  color: var(--ink-ivory);
+  font-size: 0.8rem;
+}
+
+.adm-section-copy {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted-dark);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.adm-editor-grid .adm-fields {
+  gap: 1rem;
+}
+
+.adm-editor-grid .form-field input,
+.adm-editor-grid .form-field textarea {
+  border-radius: 8px;
+}
+
+.adm-preview {
+  padding: 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 15px;
+  background: rgba(244, 241, 234, 0.025);
+}
+
+.adm-preview .project-editorial-card {
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  background: rgba(244, 241, 234, 0.035);
+}
+
+.adm-preview .project-visual {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.adm-preview .project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+.adm-preview .project-card-title {
+  color: var(--ink-ivory);
+  font-size: 1rem;
+}
+
+.adm-preview .project-card-desc {
+  margin: 0;
+  color: var(--muted-dark);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.adm-preview .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.adm-preview .tag-item {
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--line-dark);
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+.adm button:focus-visible,
+.adm a:focus-visible,
+.adm input:focus-visible,
+.adm textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .adm-dashboard { grid-template-columns: 190px minmax(0, 1fr); gap: 1.25rem; }
+  .adm-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .adm-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .adm-sidebar {
+    position: static;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+  .adm-sidebar-brand { padding: 0.15rem; }
+  .adm-sidebar-brand-copy,
+  .adm-sidebar-card { display: none; }
+  .adm-nav { display: flex; gap: 0.35rem; }
+  .adm-nav-label,
+  .adm-nav-index { display: none; }
+  .adm-nav-link { padding: 0.65rem 0.75rem; }
+  .adm-sidebar-site { width: auto; padding: 0.65rem; }
+}
+
+@media (max-width: 640px) {
+  .adm-main { padding-top: 1.25rem; }
+  .adm-sidebar { gap: 0.5rem; }
+  .adm-sidebar-mark { width: 34px; height: 34px; flex-basis: 34px; }
+  .adm-nav-link { gap: 0.35rem; padding: 0.6rem; font-size: 0.67rem; }
+  .adm-nav-count { font-size: 0.56rem; }
+  .adm-page-heading,
+  .adm-panel-heading { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .adm-page-heading > .btn { width: 100%; justify-content: center; }
+  .adm-stats { gap: 0.45rem; margin-top: 1.4rem; }
+  .adm-stat { padding: 0.8rem 0.65rem; }
+  .adm-stat dt { font-size: 0.53rem; letter-spacing: 0.04em; }
+  .adm-stat dd { margin-top: 0.45rem; font-size: 1.55rem; }
+  .adm-project-count { margin-top: 0; }
+  .adm-toolbar { align-items: stretch; flex-direction: column; padding: 0.55rem; }
+  .adm-search { width: 100%; max-width: none; flex: 0 0 auto; }
+  .adm-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .adm-filters .filter-pill { justify-content: center; padding-inline: 0.35rem; }
+  .adm-row-visual { height: 140px; }
+  .adm-row-actions { padding: 0.7rem; }
+  .adm-row-actions .btn { padding-inline: 0.55rem; }
+  .adm-editor-grid .adm-section { padding: 1rem; }
+  .adm-savebar { gap: 0.8rem; padding: 0.8rem; }
+  .adm-savebar-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0.5rem; }
+  .adm-savebar-actions .btn { justify-content: center; padding-inline: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-nav-link,
+  .adm-sidebar-site,
+  .adm-row { transition: none; }
+}
+`;
+
 export default function Admin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(true);
   const [initialLoaderVisible, setInitialLoaderVisible] = useState(true);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [session, setSession] = useState(null);
 
   const [projects, setProjects] = useState([]);
@@ -390,6 +1076,7 @@ export default function Admin() {
   const loadProjects = async () => {
     setProjectsLoading(true);
     setError('');
+    setSuccess('');
 
     const { data, error } = await supabase
       .from('projects')
@@ -463,6 +1150,7 @@ export default function Admin() {
       setNewProject({ ...emptyProject });
       setShowAddForm(false);
       await loadProjects();
+      setSuccess(projectData.published ? 'Project published successfully.' : 'Project saved as a draft.');
     } catch (err) {
       setError(err.message);
     }
@@ -473,6 +1161,7 @@ export default function Admin() {
   // Open the edit form with the selected project's current details
   const startEditing = (project) => {
     setError('');
+    setSuccess('');
     setShowAddForm(false);
     setEditingProjectId(project.id);
 
@@ -527,6 +1216,7 @@ export default function Admin() {
       setEditingProjectId(null);
       setEditProject({ ...emptyProject });
       await loadProjects();
+      setSuccess(projectData.published ? 'Project published successfully.' : 'Project saved as a draft.');
     } catch (err) {
       setError(err.message);
     }
@@ -544,6 +1234,7 @@ export default function Admin() {
 
     setDeletingProjectId(project.id);
     setError('');
+    setSuccess('');
 
     const { data, error } = await supabase
       .from('projects')
@@ -560,6 +1251,7 @@ export default function Admin() {
         cancelEditing();
       }
       await loadProjects();
+      setSuccess('Project deleted successfully.');
     }
 
     setDeletingProjectId(null);
@@ -599,6 +1291,7 @@ export default function Admin() {
 
   const openAddForm = () => {
     setError('');
+    setSuccess('');
     cancelEditing();
     setShowAddForm(true);
   };
@@ -617,7 +1310,7 @@ export default function Admin() {
     return (
       <MotionConfig reducedMotion="user">
         <main className="adm adm-center adm-loading-screen" role="status" aria-live="polite">
-          <style>{ADMIN_CSS}</style>
+          <style>{ADMIN_CSS}{ADMIN_DASHBOARD_CSS}</style>
           <div className="adm-grid-bg" aria-hidden="true" />
           <div className="adm-loader" aria-hidden="true">
             <div className="adm-loader-ring adm-loader-ring-outer" />
@@ -643,7 +1336,7 @@ export default function Admin() {
     return (
       <MotionConfig reducedMotion="user">
         <main className="adm adm-center" onPointerMove={trackPointer('--mx', '--my')}>
-          <style>{ADMIN_CSS}</style>
+          <style>{ADMIN_CSS}{ADMIN_DASHBOARD_CSS}</style>
           <div className="adm-grid-bg" aria-hidden="true" />
           <div className="adm-watermark" aria-hidden="true">BB</div>
 
@@ -714,7 +1407,7 @@ export default function Admin() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="adm" onPointerMove={trackPointer('--mx', '--my')}>
-        <style>{ADMIN_CSS}</style>
+        <style>{ADMIN_CSS}{ADMIN_DASHBOARD_CSS}</style>
         <div className="adm-glow" aria-hidden="true" />
         <header className="adm-header">
           <div className="container adm-header-inner">
@@ -729,7 +1422,12 @@ export default function Admin() {
                 <span>View site</span>
                 <ArrowUpRight size={13} />
               </a>
-              <button type="button" onClick={handleLogout} className="header-cta adm-header-btn">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="header-cta adm-header-btn"
+                aria-label="Sign out"
+              >
                 <span>Sign out</span>
                 <LogOut size={13} />
               </button>
@@ -750,172 +1448,227 @@ export default function Admin() {
               error={error}
             />
           ) : (
-            <motion.div {...rise}>
-              <div className="section-header-row">
-                <div>
-                  <span className="eyebrow-mono adm-accent">Control room</span>
-                  <h1 className="section-title">
-                    Your <span className="adm-outline">work</span>
-                    <span className="accent-dot">.</span>
-                  </h1>
-                  <p className="section-subtitle adm-muted">
-                    Manage the case studies displayed on your public portfolio.
-                  </p>
-                </div>
-
-                <button type="button" className="btn btn-lime" onClick={openAddForm}>
-                  <Plus size={15} />
-                  Add project
-                </button>
-              </div>
-
-              <dl className="adm-stats">
-                {[
-                  ['Total', projects.length],
-                  ['Published', publishedCount],
-                  ['Drafts', projects.length - publishedCount],
-                ].map(([label, value]) => (
-                  <div key={label} className="adm-stat">
-                    <dt>{label}</dt>
-                    <dd><CountUp value={value} /></dd>
+            <motion.div className="adm-dashboard" {...rise}>
+              <aside className="adm-sidebar" aria-label="Admin navigation">
+                <div className="adm-sidebar-brand">
+                  <span className="adm-sidebar-mark" aria-hidden="true">BB</span>
+                  <div className="adm-sidebar-brand-copy">
+                    <span className="adm-sidebar-kicker">Workspace</span>
+                    <strong>Portfolio admin</strong>
                   </div>
-                ))}
-              </dl>
+                </div>
 
-              <div className="adm-toolbar">
-                <label className="adm-search">
-                  <Search size={15} aria-hidden="true" />
-                  <span className="sr-only">Search projects</span>
-                  <input
-                    type="search"
-                    placeholder="Search title, category or technology"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </label>
+                <nav className="adm-nav" aria-label="Workspace sections">
+                  <span className="adm-nav-label">Manage</span>
+                  <a href="#overview" className="adm-nav-link is-active" aria-current="page">
+                    <span className="adm-nav-index">01</span>
+                    Overview
+                  </a>
+                  <a href="#project-library" className="adm-nav-link">
+                    <span className="adm-nav-index">02</span>
+                    Project library
+                    <span className="adm-nav-count">{projects.length}</span>
+                  </a>
+                </nav>
 
-                <div className="adm-filters" role="group" aria-label="Filter by status">
-                  {STATUS_FILTERS.map((status) => (
-                    <button
-                      key={status}
-                      type="button"
-                      aria-pressed={statusFilter === status}
-                      className={`filter-pill ${statusFilter === status ? 'is-active' : ''}`}
-                      onClick={() => setStatusFilter(status)}
-                    >
-                      {status}
+                <div className="adm-sidebar-card">
+                  <span className="adm-sidebar-kicker">Content workspace</span>
+                  <strong>Project management</strong>
+                  <p>Review case studies, update details, and control what appears on your portfolio.</p>
+                </div>
+
+                <a href="/" className="adm-sidebar-site">
+                  <span>Open public portfolio</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </aside>
+
+              <div className="adm-dashboard-content">
+                <section id="overview" className="adm-overview" aria-labelledby="adm-overview-title">
+                  <div className="adm-page-heading">
+                    <div>
+                      <span className="eyebrow-mono adm-accent">Control room / Overview</span>
+                      <h1 id="adm-overview-title" className="section-title">
+                        Your <span className="adm-outline">work</span>
+                        <span className="accent-dot">.</span>
+                      </h1>
+                      <p className="section-subtitle adm-muted">
+                        Manage the case studies displayed on your public portfolio.
+                      </p>
+                    </div>
+
+                    <button type="button" className="btn btn-lime" onClick={openAddForm}>
+                      <Plus size={15} aria-hidden="true" />
+                      Add project
                     </button>
-                  ))}
-                  <button
-                    type="button"
-                    className="filter-pill adm-refresh"
-                    onClick={loadProjects}
-                    disabled={projectsLoading}
-                  >
-                    <RefreshCw size={12} className={projectsLoading ? 'adm-spin' : ''} />
-                    Refresh
-                  </button>
-                </div>
-              </div>
+                  </div>
 
-              {error && <p role="alert" className="adm-alert">{error}</p>}
+                  <dl className="adm-stats">
+                    {[
+                      ['Total projects', projects.length],
+                      ['Published', publishedCount],
+                      ['Drafts', projects.length - publishedCount],
+                    ].map(([label, value]) => (
+                      <div key={label} className="adm-stat">
+                        <dt>{label}</dt>
+                        <dd><CountUp value={value} /></dd>
+                      </div>
+                    ))}
+                  </dl>
 
-              {projectsLoading ? (
-                <div className="projects-status-box" role="status">
-                  Loading projects from Supabase…
-                </div>
-              ) : projects.length === 0 ? (
-                <div className="projects-status-box">
-                  No projects found. Add your first project above.
-                </div>
-              ) : visibleProjects.length === 0 ? (
-                <div className="projects-status-box">No projects match your search or filter.</div>
-              ) : (
-                <div className="adm-list">
-                  {visibleProjects.map((project, idx) => {
-                    const filled = CASE_STUDY_FIELDS.filter((f) => isFilled(project, f)).length;
-                    const tags = parseList(project.tags, COMMA_OR_LINE);
-                    const deleting = deletingProjectId === project.id;
+                  {success && <p role="status" className="adm-notice is-success">{success}</p>}
+                  {error && <p role="alert" className="adm-alert">{error}</p>}
+                </section>
 
-                    return (
-                      <motion.article
-                        key={project.id}
-                        layout
-                        className="project-editorial-card adm-row"
-                        onPointerMove={trackCard}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.3) }}
+                <section
+                  id="project-library"
+                  className="adm-project-section"
+                  aria-labelledby="adm-project-library-title"
+                >
+                  <div className="adm-panel-heading">
+                    <div>
+                      <span className="adm-mono">Content / Case studies</span>
+                      <h2 id="adm-project-library-title">Project library</h2>
+                      <p>Search, review status, and edit portfolio case studies.</p>
+                    </div>
+                    <span className="adm-project-count">{projects.length} total</span>
+                  </div>
+
+                  <div className="adm-toolbar">
+                    <label className="adm-search">
+                      <Search size={15} aria-hidden="true" />
+                      <span className="sr-only">Search projects</span>
+                      <input
+                        type="search"
+                        placeholder="Search title, category or technology"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                      />
+                    </label>
+
+                    <div className="adm-filters" role="group" aria-label="Filter by status">
+                      {STATUS_FILTERS.map((status) => (
+                        <button
+                          key={status}
+                          type="button"
+                          aria-pressed={statusFilter === status}
+                          className={`filter-pill ${statusFilter === status ? 'is-active' : ''}`}
+                          onClick={() => setStatusFilter(status)}
+                        >
+                          {status}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        className="filter-pill adm-refresh"
+                        onClick={loadProjects}
+                        disabled={projectsLoading}
+                        aria-label="Refresh projects"
                       >
-                        <div className="adm-row-visual">
-                          <ProjectVisual project={project} variant="card" />
-                        </div>
+                        <RefreshCw size={12} className={projectsLoading ? 'adm-spin' : ''} aria-hidden="true" />
+                        Refresh
+                      </button>
+                    </div>
+                  </div>
 
-                        <div className="adm-row-body">
-                          <div className="adm-row-meta">
-                            <span className={`adm-status ${project.published ? 'is-live' : ''}`}>
-                              {project.published ? 'Published' : 'Draft'}
-                            </span>
-                            <span className="adm-mono">{project.category}</span>
-                          </div>
+                  {projectsLoading ? (
+                    <div className="projects-status-box" role="status">
+                      Loading projects from Supabase…
+                    </div>
+                  ) : projects.length === 0 ? (
+                    <div className="projects-status-box">
+                      No projects yet. Add your first case study to get started.
+                    </div>
+                  ) : visibleProjects.length === 0 ? (
+                    <div className="projects-status-box">No projects match your search or filter.</div>
+                  ) : (
+                    <div className="adm-list">
+                      {visibleProjects.map((project, idx) => {
+                        const filled = CASE_STUDY_FIELDS.filter((f) => isFilled(project, f)).length;
+                        const tags = parseList(project.tags, COMMA_OR_LINE);
+                        const deleting = deletingProjectId === project.id;
 
-                          <h2 className="project-card-title">{project.title}</h2>
-                          <p className="project-card-desc adm-row-desc">{project.description}</p>
-
-                          {tags.length > 0 && (
-                            <div className="tag-list adm-row-tags">
-                              {tags.map((tag, i) => (
-                                <span key={`${tag}-${i}`} className="tag-item">{tag}</span>
-                              ))}
+                        return (
+                          <motion.article
+                            key={project.id}
+                            layout
+                            className="project-editorial-card adm-row"
+                            onPointerMove={trackCard}
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.3) }}
+                          >
+                            <div className="adm-row-visual">
+                              <ProjectVisual project={project} variant="card" />
                             </div>
-                          )}
 
-                          <div className="adm-row-foot">
-                            <span className="adm-meter" aria-hidden="true">
-                              {CASE_STUDY_FIELDS.map((f, i) => (
-                                <i key={f} className={i < filled ? 'is-on' : ''} />
-                              ))}
-                            </span>
-                            <span className="adm-mono">
-                              Case study {filled}/{CASE_STUDY_FIELDS.length}
-                            </span>
+                            <div className="adm-row-body">
+                              <div className="adm-row-meta">
+                                <span className={`adm-status ${project.published ? 'is-live' : ''}`}>
+                                  {project.published ? 'Published' : 'Draft'}
+                                </span>
+                                <span className="adm-mono">{project.category}</span>
+                              </div>
 
-                            {project.github && (
-                              <a href={project.github} target="_blank" rel="noreferrer" className="card-gh-link">
-                                <Github size={13} /> GitHub
-                              </a>
-                            )}
-                            {project.live_url && (
-                              <a href={project.live_url} target="_blank" rel="noreferrer" className="card-gh-link">
-                                <Globe size={13} /> Live
-                              </a>
-                            )}
-                          </div>
-                        </div>
+                              <h3 className="project-card-title">{project.title}</h3>
+                              <p className="project-card-desc adm-row-desc">{project.description}</p>
 
-                        <div className="adm-row-actions">
-                          <button
-                            type="button"
-                            className="btn btn-outline-light"
-                            onClick={() => startEditing(project)}
-                            disabled={deleting}
-                          >
-                            <Pencil size={13} /> Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-outline-light adm-danger"
-                            onClick={() => handleDeleteProject(project)}
-                            disabled={deleting}
-                          >
-                            <Trash2 size={13} /> {deleting ? 'Deleting…' : 'Delete'}
-                          </button>
-                        </div>
-                      </motion.article>
-                    );
-                  })}
-                </div>
-              )}
+                              {tags.length > 0 && (
+                                <div className="tag-list adm-row-tags">
+                                  {tags.map((tag, i) => (
+                                    <span key={`${tag}-${i}`} className="tag-item">{tag}</span>
+                                  ))}
+                                </div>
+                              )}
+
+                              <div className="adm-row-foot">
+                                <span className="adm-meter" aria-hidden="true">
+                                  {CASE_STUDY_FIELDS.map((f, i) => (
+                                    <i key={f} className={i < filled ? 'is-on' : ''} />
+                                  ))}
+                                </span>
+                                <span className="adm-mono">
+                                  Case study {filled}/{CASE_STUDY_FIELDS.length}
+                                </span>
+
+                                {project.github && (
+                                  <a href={project.github} target="_blank" rel="noreferrer" className="card-gh-link">
+                                    <Github size={13} aria-hidden="true" /> GitHub
+                                  </a>
+                                )}
+                                {project.live_url && (
+                                  <a href={project.live_url} target="_blank" rel="noreferrer" className="card-gh-link">
+                                    <Globe size={13} aria-hidden="true" /> Live
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="adm-row-actions">
+                              <button
+                                type="button"
+                                className="btn btn-outline-light"
+                                onClick={() => startEditing(project)}
+                                disabled={deleting}
+                              >
+                                <Pencil size={13} aria-hidden="true" /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-outline-light adm-danger"
+                                onClick={() => handleDeleteProject(project)}
+                                disabled={deleting}
+                              >
+                                <Trash2 size={13} aria-hidden="true" /> {deleting ? 'Deleting…' : 'Delete'}
+                              </button>
+                            </div>
+                          </motion.article>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              </div>
             </motion.div>
           )}
         </main>
@@ -976,6 +1729,7 @@ function ProjectEditor({ isEditing, project, setProject, onSubmit, onCancel, bus
         <div>
       <fieldset className="adm-section">
         <legend><span>01</span> Basics</legend>
+        <p className="adm-section-copy">Set the title, category, and short summary shown on the portfolio.</p>
         <div className="adm-fields">
           {field('number', 'Project number', { placeholder: '07' })}
           {field('category', 'Project category', { required: true, placeholder: 'Web Development' })}
@@ -991,6 +1745,7 @@ function ProjectEditor({ isEditing, project, setProject, onSubmit, onCancel, bus
 
       <fieldset className="adm-section">
         <legend><span>02</span> Case study</legend>
+        <p className="adm-section-copy">Add the project context, challenge, key features, and your contribution.</p>
         <div className="adm-fields">
           {field('about', 'Project overview', {
             wide: true,
@@ -1009,6 +1764,7 @@ function ProjectEditor({ isEditing, project, setProject, onSubmit, onCancel, bus
 
       <fieldset className="adm-section">
         <legend><span>03</span> Stack &amp; links</legend>
+        <p className="adm-section-copy">List the technologies and link to the source code or live project.</p>
         <div className="adm-fields">
           {field('tags', 'Technologies used', {
             wide: true,
