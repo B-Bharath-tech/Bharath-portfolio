@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import ScrollText from './ScrollText';
 
 const NAV_ITEMS = [
   { label: 'About', href: '#about', index: '01' },
@@ -64,7 +65,9 @@ export default function Navbar() {
           <a className="wordmark" href="#home" onClick={closeMenu} aria-label="B Bharath home">
             <span className="wordmark-badge">BB</span>
             <span className="wordmark-text">
-              BHARATH<span className="accent-dot">.</span>
+              <ScrollText mode="letters">
+                BHARATH<span className="accent-dot">.</span>
+              </ScrollText>
             </span>
           </a>
 
@@ -77,8 +80,8 @@ export default function Navbar() {
                   href={item.href}
                   className={`nav-link ${isActive ? 'is-active' : ''}`}
                 >
-                  <span className="nav-index">{item.index}</span>
-                  <span>{item.label}</span>
+                  <span className="nav-index"><ScrollText>{item.index}</ScrollText></span>
+                  <span><ScrollText>{item.label}</ScrollText></span>
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-dot"
@@ -93,7 +96,7 @@ export default function Navbar() {
 
           <div className="header-actions">
             <a className="header-cta" href="#contact">
-              <span>Let&apos;s Talk</span>
+              <span><ScrollText>Let&apos;s Talk</ScrollText></span>
               <ArrowUpRight size={14} />
             </a>
 
@@ -120,7 +123,9 @@ export default function Navbar() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mobile-drawer-inner">
-              <div className="mobile-drawer-label">NAVIGATION</div>
+              <div className="mobile-drawer-label">
+                <ScrollText>NAVIGATION</ScrollText>
+              </div>
               <nav className="mobile-nav-list" aria-label="Mobile navigation">
                 {NAV_ITEMS.map((item, idx) => (
                   <motion.a
@@ -132,8 +137,10 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * idx, duration: 0.3 }}
                   >
-                    <span className="mobile-nav-idx">{item.index}</span>
-                    <span>{item.label}</span>
+                    <span className="mobile-nav-idx">
+                      <ScrollText>{item.index}</ScrollText>
+                    </span>
+                    <span><ScrollText>{item.label}</ScrollText></span>
                     <ArrowUpRight size={18} className="mobile-nav-arrow" />
                   </motion.a>
                 ))}
@@ -146,10 +153,10 @@ export default function Navbar() {
                   className="btn btn-lime"
                   onClick={closeMenu}
                 >
-                  Download Resume
+                  <ScrollText>Download Resume</ScrollText>
                 </a>
                 <a href="mailto:bbharath0369@gmail.com" className="mobile-email">
-                  bbharath0369@gmail.com
+                  <ScrollText>bbharath0369@gmail.com</ScrollText>
                 </a>
               </div>
             </div>

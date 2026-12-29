@@ -838,7 +838,7 @@ button {
   white-space: nowrap;
 }
 
-.about-editorial-meta span {
+.about-editorial-meta > .about-editorial-meta-separator {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -1988,7 +1988,7 @@ button {
   text-wrap: balance;
 }
 
-.contact-headline span {
+.contact-headline-accent {
   color: var(--accent);
 }
 
@@ -2425,6 +2425,15 @@ button {
   min-height: 0;
   opacity: 1 !important;
   transform: none !important;
+}
+
+.scroll-text,
+.scroll-text-visual {
+  display: inline;
+}
+
+.scroll-text-word {
+  display: inline-block;
 }
 
 /* =========================

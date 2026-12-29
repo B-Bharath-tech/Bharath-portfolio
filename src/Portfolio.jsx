@@ -27,6 +27,7 @@ import CustomCursor from './components/CustomCursor';
 import HeroCanvas from './components/HeroCanvas';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
+import ScrollText from './components/ScrollText';
 import ProjectDrawer, {
   parseProjectList,
   ProjectVisual,
@@ -1620,11 +1621,11 @@ export default function Portfolio() {
             >
               <span className="status-chip">
                 <span className="status-pulse" aria-hidden="true" />
-                <span>AIET · VTU · 2023 – 2027</span>
+                <span><ScrollText>AIET · VTU · 2023 – 2027</ScrollText></span>
               </span>
 
               <span className="hero-coords">
-                B. BHARATH / SELECTED WORKS
+                <ScrollText>B. BHARATH / SELECTED WORKS</ScrollText>
               </span>
             </motion.div>
 
@@ -1713,7 +1714,7 @@ export default function Portfolio() {
             >
               <div className="hero-bottom-left">
                 <p className="hero-tagline">
-                  Building ideas into digital experiences.
+                  <ScrollText>Building ideas into digital experiences.</ScrollText>
                 </p>
 
                 <div className="hero-cta-row">
@@ -1723,7 +1724,7 @@ export default function Portfolio() {
                     className="btn btn-lime"
                     href="#projects"
                   >
-                    <span>View My Work</span>
+                    <span><ScrollText>View My Work</ScrollText></span>
                     <ArrowRight size={15} />
                   </motion.a>
 
@@ -1735,7 +1736,7 @@ export default function Portfolio() {
                     download="Bharath_Resume.pdf"
                   >
                     <Download size={15} />
-                    <span>Download Resume</span>
+                    <span><ScrollText>Download Resume</ScrollText></span>
                   </motion.a>
 
                   <motion.a
@@ -1746,7 +1747,7 @@ export default function Portfolio() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <span>View PDF</span>
+                    <span><ScrollText>View PDF</ScrollText></span>
                     <ArrowUpRight size={14} />
                   </motion.a>
                 </div>
@@ -1754,11 +1755,15 @@ export default function Portfolio() {
 
               <div className="hero-bottom-right">
                 <span className="hero-role-primary">
-                  B.Tech Computer Science &amp; Engineering | Data Science
+                  <ScrollText>
+                    B.Tech Computer Science &amp; Engineering | Data Science
+                  </ScrollText>
                 </span>
 
                 <span className="hero-role-secondary">
-                  Aspiring Software Developer | AI &amp; Data Science Enthusiast
+                  <ScrollText>
+                    Aspiring Software Developer | AI &amp; Data Science Enthusiast
+                  </ScrollText>
                 </span>
               </div>
             </motion.div>
@@ -1766,11 +1771,11 @@ export default function Portfolio() {
 
           <div className="hero-scroll-bar">
             <span>
-              Explore the projects · Discover the process
+              <ScrollText>Explore the projects · Discover the process</ScrollText>
             </span>
 
             <a href="#about" className="scroll-cue">
-              <span>Scroll to explore</span>
+              <span><ScrollText>Scroll to explore</ScrollText></span>
               <ArrowDown size={14} />
             </a>
           </div>
@@ -1823,16 +1828,21 @@ export default function Portfolio() {
                   01 / THE MIND BEHIND THE CODE.
                 </span>
                 <h2 className="section-title about-editorial-title">
-                  Curious
+                  <ScrollText mode="letters">Curious</ScrollText>
                   <br />
-                  <span className="about-title-highlight">by nature.</span>
+                  <span className="about-title-highlight">
+                    <ScrollText mode="letters">by nature.</ScrollText>
+                  </span>
                 </h2>
               </div>
 
               <span className="about-editorial-meta">
-                CSE / DATA SCIENCE
-                <span aria-hidden="true" />
-                2023—2027
+                <ScrollText>CSE / DATA SCIENCE</ScrollText>
+                <span
+                  className="about-editorial-meta-separator"
+                  aria-hidden="true"
+                />
+                <ScrollText>2023—2027</ScrollText>
               </span>
             </motion.header>
 
@@ -1845,35 +1855,43 @@ export default function Portfolio() {
                 viewport={{ once: true, amount: 0.2 }}
               >
                 <p className="about-lead">
-                  I&apos;m Bharath, a Computer Science and Engineering student
-                  specializing in Data Science at Alva&apos;s Institute of
-                  Engineering and Technology.
+                  <ScrollText>
+                    I&apos;m Bharath, a Computer Science and Engineering student
+                    specializing in Data Science at Alva&apos;s Institute of
+                    Engineering and Technology.
+                  </ScrollText>
                 </p>
 
                 <div className="about-body">
                   <p>
-                    I&apos;m fascinated by how technology can turn{' '}
-                    <span className="about-copy-highlight">
-                      complex problems
-                    </span>{' '}
-                    into intelligent solutions.
+                    <ScrollText>
+                      I&apos;m fascinated by how technology can turn{' '}
+                      <span className="about-copy-highlight">
+                        complex problems
+                      </span>{' '}
+                      into intelligent solutions.
+                    </ScrollText>
                   </p>
 
                   <p>
-                    My interests span Artificial Intelligence, Machine
-                    Learning, Data Science and Full-Stack Development. I enjoy
-                    experimenting with ideas, working with data, developing
-                    predictive models and building applications that have
-                    practical value.
+                    <ScrollText>
+                      My interests span Artificial Intelligence, Machine
+                      Learning, Data Science and Full-Stack Development. I enjoy
+                      experimenting with ideas, working with data, developing
+                      predictive models and building applications that have
+                      practical value.
+                    </ScrollText>
                   </p>
 
                   <p>
-                    For me, coding isn&apos;t just about writing instructions.
-                    It&apos;s about understanding problems, exploring
-                    possibilities and{' '}
-                    <span className="about-copy-highlight">
-                      creating something meaningful.
-                    </span>
+                    <ScrollText>
+                      For me, coding isn&apos;t just about writing instructions.
+                      It&apos;s about understanding problems, exploring
+                      possibilities and{' '}
+                      <span className="about-copy-highlight">
+                        creating something meaningful.
+                      </span>
+                    </ScrollText>
                   </p>
                 </div>
               </motion.div>
@@ -1892,9 +1910,11 @@ export default function Portfolio() {
               >
                 <div className="about-panel-heading">
                   <span className="about-panel-index">
-                    01 / TECHNICAL INTERESTS
+                    <ScrollText>01 / TECHNICAL INTERESTS</ScrollText>
                   </span>
-                  <h3 id="about-interests-title">Where curiosity leads.</h3>
+                  <h3 id="about-interests-title">
+                    <ScrollText mode="letters">Where curiosity leads.</ScrollText>
+                  </h3>
                 </div>
 
                 <ol className="about-interest-list">
@@ -1914,7 +1934,9 @@ export default function Portfolio() {
                       <span className="about-interest-number">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="about-interest-name">{interest}</span>
+                      <span className="about-interest-name">
+                        <ScrollText>{interest}</ScrollText>
+                      </span>
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </motion.li>
                   ))}
@@ -1930,7 +1952,7 @@ export default function Portfolio() {
                 aria-label="Education and highlights"
               >
                 <span className="about-panel-index">
-                  02 / PERSONAL DETAILS
+                  <ScrollText>02 / PERSONAL DETAILS</ScrollText>
                 </span>
 
                 <ol className="about-profile-facts">
@@ -1943,15 +1965,21 @@ export default function Portfolio() {
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <div>
-                        <span className="about-fact-label">{fact.label}</span>
-                        <p className="about-fact-value">{fact.value}</p>
+                        <span className="about-fact-label">
+                          <ScrollText>{fact.label}</ScrollText>
+                        </span>
+                        <p className="about-fact-value">
+                          <ScrollText>{fact.value}</ScrollText>
+                        </p>
                       </div>
                     </li>
                   ))}
                 </ol>
 
                 <div className="about-highlights">
-                  <h3 className="about-panel-index">03 / HIGHLIGHTS</h3>
+                  <h3 className="about-panel-index">
+                    <ScrollText>03 / HIGHLIGHTS</ScrollText>
+                  </h3>
                   <motion.ul
                     variants={revealUp}
                     initial="hidden"
@@ -1959,7 +1987,9 @@ export default function Portfolio() {
                     viewport={{ once: true, amount: 0.15 }}
                   >
                     {ABOUT_HIGHLIGHTS.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
+                      <li key={highlight}>
+                        <ScrollText>{highlight}</ScrollText>
+                      </li>
                     ))}
                   </motion.ul>
                 </div>
@@ -1987,18 +2017,21 @@ export default function Portfolio() {
             >
               <div>
                 <span className="eyebrow-mono">
-                  02 / Capabilities
+                  <ScrollText mode="letters">02 / Capabilities</ScrollText>
                 </span>
 
-                <h2 className="section-title">
-                  Technical toolkit
-                  <span className="accent-dot">.</span>
+                <h2 className="section-title" aria-label="Technical toolkit.">
+                  <ScrollText mode="letters">
+                    Technical toolkit<span className="accent-dot">.</span>
+                  </ScrollText>
                 </h2>
 
                 <p className="section-subtitle">
-                  Languages, frameworks, databases, and tools I actively work
-                  with or am currently learning—organized without arbitrary
-                  percentage bars.
+                  <ScrollText mode="letters">
+                    Languages, frameworks, databases, and tools I actively work
+                    with or am currently learning—organized without arbitrary
+                    percentage bars.
+                  </ScrollText>
                 </p>
               </div>
             </motion.div>
@@ -2017,8 +2050,12 @@ export default function Portfolio() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <span className="skill-row-idx">{group.index}</span>
-                  <h3 className="skill-row-title">{group.title}</h3>
+                  <span className="skill-row-idx">
+                    <ScrollText mode="letters">{group.index}</ScrollText>
+                  </span>
+                  <h3 className="skill-row-title">
+                    <ScrollText mode="letters">{group.title}</ScrollText>
+                  </h3>
                   <div className="skill-row-tags">
                     {group.items.map((item) => (
                       <span
@@ -2027,7 +2064,7 @@ export default function Portfolio() {
                           group.learning ? 'skill-pill--learning' : ''
                         }`}
                       >
-                        {item}
+                        <ScrollText mode="letters">{item}</ScrollText>
                       </span>
                     ))}
                   </div>
@@ -2047,8 +2084,10 @@ export default function Portfolio() {
               />
 
               <span>
-                Depth grows with every project; Flutter &amp; Dart are my
-                current active learning track.
+                <ScrollText mode="letters">
+                  Depth grows with every project; Flutter &amp; Dart are my
+                  current active learning track.
+                </ScrollText>
               </span>
             </div>
           </motion.div>
@@ -2067,26 +2106,31 @@ export default function Portfolio() {
             >
               <div>
                 <span className="eyebrow-mono">
-                  03 / Selected Work
+                  <ScrollText>03 / Selected Work</ScrollText>
                 </span>
 
-                <h2 className="section-title">
-                  Things I&apos;ve Built
-                  <span className="accent-dot">.</span>
+                <h2 className="section-title" aria-label="Things I've Built.">
+                  <ScrollText mode="letters">
+                    Things I&apos;ve Built<span className="accent-dot">.</span>
+                  </ScrollText>
                 </h2>
 
                 <p className="section-subtitle">
-                  A collection of ideas, experiments and solutions I&apos;ve
-                  brought to life through code. Each project represents a new
-                  challenge, a new skill and another step in my journey as a
-                  developer.
+                  <ScrollText>
+                    A collection of ideas, experiments and solutions I&apos;ve
+                    brought to life through code. Each project represents a new
+                    challenge, a new skill and another step in my journey as a
+                    developer.
+                  </ScrollText>
                 </p>
               </div>
 
               <div className="projects-meta-right">
                 <span className="project-counter">
-                  {String(filteredProjects.length).padStart(2, '0')} /{' '}
-                  {String(projects.length).padStart(2, '0')} PROJECTS
+                  <ScrollText>
+                    {String(filteredProjects.length).padStart(2, '0')} /{' '}
+                    {String(projects.length).padStart(2, '0')} PROJECTS
+                  </ScrollText>
                 </span>
               </div>
             </motion.div>
@@ -2110,7 +2154,7 @@ export default function Portfolio() {
                       }`}
                       onClick={() => setActiveCategory(cat)}
                     >
-                      {cat}
+                      <ScrollText>{cat}</ScrollText>
                     </button>
                   ))}
                 </div>
@@ -2118,13 +2162,13 @@ export default function Portfolio() {
 
             {projectsLoading && (
               <div className="projects-status-box" role="status">
-                Loading published projects from Supabase…
+                <ScrollText>Loading published projects from Supabase…</ScrollText>
               </div>
             )}
 
             {!projectsLoading && projectsError && (
               <div className="projects-status-box" role="alert">
-                {projectsError}
+                <ScrollText>{projectsError}</ScrollText>
               </div>
             )}
 
@@ -2132,7 +2176,7 @@ export default function Portfolio() {
               !projectsError &&
               filteredProjects.length === 0 && (
                 <div className="projects-status-box">
-                  No published projects match this filter yet.
+                  <ScrollText>No published projects match this filter yet.</ScrollText>
                 </div>
               )}
 
@@ -2164,16 +2208,18 @@ export default function Portfolio() {
               viewport={{ once: true, amount: 0.25 }}
             >
               <span className="eyebrow-mono">
-                04 / Education &amp; Journey
+                <ScrollText>04 / Education &amp; Journey</ScrollText>
               </span>
 
               <h2 className="section-title">
-                Learning timeline.
+                <ScrollText mode="letters">Learning timeline.</ScrollText>
               </h2>
 
               <p className="section-subtitle">
-                A factual snapshot of my academic foundation and technical
-                focus areas—no fabricated roles or experience.
+                <ScrollText>
+                  A factual snapshot of my academic foundation and technical
+                  focus areas—no fabricated roles or experience.
+                </ScrollText>
               </p>
             </motion.div>
 
@@ -2188,22 +2234,24 @@ export default function Portfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                 >
                   <div className="timeline-period">
-                    {entry.period}
+                    <ScrollText>{entry.period}</ScrollText>
                   </div>
 
                   <div className="timeline-content">
                     <span className="timeline-tag">
-                      {entry.tag}
+                      <ScrollText>{entry.tag}</ScrollText>
                     </span>
 
-                    <h3>{entry.title}</h3>
+                    <h3>
+                      <ScrollText mode="letters">{entry.title}</ScrollText>
+                    </h3>
 
                     <p className="timeline-org">
-                      {entry.org}
+                      <ScrollText>{entry.org}</ScrollText>
                     </p>
 
                     <p className="timeline-desc">
-                      {entry.description}
+                      <ScrollText>{entry.description}</ScrollText>
                     </p>
                   </div>
                 </motion.div>
@@ -2226,13 +2274,15 @@ export default function Portfolio() {
                 className="eyebrow-mono"
                 style={{ color: 'var(--accent)' }}
               >
-                05 / Contact
+                <ScrollText>05 / Contact</ScrollText>
               </span>
 
               <h2 className="contact-headline">
-                HAVE A PROJECT IN MIND?
+                <ScrollText mode="letters">HAVE A PROJECT IN MIND?</ScrollText>
                 <br />
-                <span>LET&apos;S BUILD SOMETHING.</span>
+                <span className="contact-headline-accent">
+                  <ScrollText mode="letters">LET&apos;S BUILD SOMETHING.</ScrollText>
+                </span>
               </h2>
             </motion.div>
 
@@ -2244,9 +2294,11 @@ export default function Portfolio() {
                 viewport={{ once: true, amount: 0.2 }}
               >
                 <p className="contact-intro">
-                  I&apos;m glad to connect with developers, mentors, and
-                  teams working on meaningful software or data projects.
-                  Send a note using the form or reach out directly.
+                  <ScrollText>
+                    I&apos;m glad to connect with developers, mentors, and
+                    teams working on meaningful software or data projects.
+                    Send a note using the form or reach out directly.
+                  </ScrollText>
                 </p>
 
                 <div className="contact-links">
@@ -2260,10 +2312,10 @@ export default function Portfolio() {
                       </span>
 
                       <div>
-                        <small>EMAIL</small>
+                        <small><ScrollText>EMAIL</ScrollText></small>
 
                         <a href="mailto:bbharath0369@gmail.com">
-                          bbharath0369@gmail.com
+                          <ScrollText>bbharath0369@gmail.com</ScrollText>
                         </a>
                       </div>
                     </div>
@@ -2281,7 +2333,7 @@ export default function Portfolio() {
                       )}
 
                       <span>
-                        {copiedEmail ? 'Copied' : 'Copy'}
+                        <ScrollText>{copiedEmail ? 'Copied' : 'Copy'}</ScrollText>
                       </span>
                     </button>
                   </div>
@@ -2296,14 +2348,14 @@ export default function Portfolio() {
                       </span>
 
                       <div>
-                        <small>GITHUB</small>
+                        <small><ScrollText>GITHUB</ScrollText></small>
 
                         <a
                           href="https://github.com/B-Bharath-tech"
                           target="_blank"
                           rel="noreferrer"
                         >
-                          github.com/B-Bharath-tech
+                          <ScrollText>github.com/B-Bharath-tech</ScrollText>
                         </a>
                       </div>
                     </div>
@@ -2325,14 +2377,14 @@ export default function Portfolio() {
                       </span>
 
                       <div>
-                        <small>LINKEDIN</small>
+                        <small><ScrollText>LINKEDIN</ScrollText></small>
 
                         <a
                           href="https://www.linkedin.com/in/b-bharath3/"
                           target="_blank"
                           rel="noreferrer"
                         >
-                          linkedin.com/in/b-bharath3
+                          <ScrollText>linkedin.com/in/b-bharath3</ScrollText>
                         </a>
                       </div>
                     </div>
@@ -2355,13 +2407,13 @@ export default function Portfolio() {
                 viewport={{ once: true, amount: 0.2 }}
               >
                 <div className="form-top-row">
-                  <span>MESSAGE // EMAILJS</span>
-                  <span>● ACTIVE</span>
+                  <span><ScrollText>MESSAGE // EMAILJS</ScrollText></span>
+                  <span><ScrollText>● ACTIVE</ScrollText></span>
                 </div>
 
                 <div className="form-field">
                   <label htmlFor="contact-name">
-                    Your name
+                    <ScrollText>Your name</ScrollText>
                   </label>
 
                   <input
@@ -2377,7 +2429,7 @@ export default function Portfolio() {
 
                 <div className="form-field">
                   <label htmlFor="contact-email">
-                    Your email
+                    <ScrollText>Your email</ScrollText>
                   </label>
 
                   <input
@@ -2393,7 +2445,7 @@ export default function Portfolio() {
 
                 <div className="form-field">
                   <label htmlFor="contact-message">
-                    Message
+                    <ScrollText>Message</ScrollText>
                   </label>
 
                   <textarea
@@ -2412,9 +2464,11 @@ export default function Portfolio() {
                   disabled={sending}
                 >
                   <span>
-                    {sending
-                      ? 'Sending message…'
-                      : 'Send Message'}
+                    <ScrollText>
+                      {sending
+                        ? 'Sending message…'
+                        : 'Send Message'}
+                    </ScrollText>
                   </span>
 
                   <Send size={15} />
@@ -2425,7 +2479,7 @@ export default function Portfolio() {
                     className="form-feedback is-success"
                     role="status"
                   >
-                    Thanks! Your message was sent successfully.
+                    <ScrollText>Thanks! Your message was sent successfully.</ScrollText>
                   </p>
                 )}
 
@@ -2434,20 +2488,22 @@ export default function Portfolio() {
                     className="form-feedback is-error"
                     role="alert"
                   >
-                    {error}
+                    <ScrollText>{error}</ScrollText>
                   </p>
                 )}
 
                 <p className="form-privacy">
-                  Delivered securely via EmailJS. Please avoid sharing
-                  sensitive or confidential information.
+                  <ScrollText>
+                    Delivered securely via EmailJS. Please avoid sharing
+                    sensitive or confidential information.
+                  </ScrollText>
                 </p>
               </motion.form>
             </div>
 
             <footer className="site-footer">
               <span>
-                © {new Date().getFullYear()} B BHARATH
+                <ScrollText>© {new Date().getFullYear()} B BHARATH</ScrollText>
               </span>
 
               <div
@@ -2461,7 +2517,7 @@ export default function Portfolio() {
                   className="footer-social-link"
                 >
                   <Github size={14} />
-                  <span>GitHub</span>
+                  <span><ScrollText>GitHub</ScrollText></span>
                 </a>
 
                 <a
@@ -2471,7 +2527,7 @@ export default function Portfolio() {
                   className="footer-social-link"
                 >
                   <Linkedin size={14} />
-                  <span>LinkedIn</span>
+                  <span><ScrollText>LinkedIn</ScrollText></span>
                 </a>
 
                 <a
@@ -2479,12 +2535,12 @@ export default function Portfolio() {
                   className="footer-social-link"
                 >
                   <Mail size={14} />
-                  <span>Email</span>
+                  <span><ScrollText>Email</ScrollText></span>
                 </a>
               </div>
 
               <a href="#home" className="footer-top-link">
-                <span>Back to top</span>
+                <span><ScrollText>Back to top</ScrollText></span>
                 <ArrowUp size={13} />
               </a>
             </footer>
